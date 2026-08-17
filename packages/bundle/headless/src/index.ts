@@ -130,6 +130,9 @@ async function run(ctx: Context, task: string, io: HeadlessIo): Promise<void> {
   if (outcome.reason?.kind === 'error') {
     io.stderr.write(`dsh: ${outcome.reason.error.code}: ${outcome.reason.error.message}\n`)
   }
+  if (outcome.reason?.kind === 'max-tokens') {
+    io.stderr.write('dsh: turn ended: output token limit reached\n')
+  }
   io.exit(outcome.reason?.kind === 'completed' ? 0 : 1)
 }
 
